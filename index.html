@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Kimde? — Konsinye ve Emanet Mal Takip Sistemi | Ücretsiz Demo</title>
+<meta name="description" content="Mal Kimde? konsinye verilen, teşhire konan, fasona giden, ödünç verilen ve fuara gönderilen mallarınızı tek ekranda takip eder. Yaşlanan stok uyarısı, WhatsApp ile geri isteme ve bayi sayım mutabakatı. Sektörünüzü seçin, ücretsiz deneyin.">
+<meta name="keywords" content="konsinye takibi, emanet mal takibi, konsinye stok programı, bayi mutabakat, yaşlanan stok, teşhir malı takibi, fason takibi, mal kimde, konsinye excel, b2b stok takip">
+<meta name="author" content="Mal Kimde">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://retronyym.github.io/mal-kimde/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mal Kimde? — Bizim malımız kimin elinde, ne zamandır?">
+<meta property="og:description" content="Konsinye, teşhir, fason, ödünç, fuar ve tamirdeki mallarınızın tek takip sistemi. Yaşlanan mal uyarısı + WhatsApp mutabakat. Ücretsiz demo.">
+<meta property="og:url" content="https://retronyym.github.io/mal-kimde/">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mal Kimde? — Konsinye ve Emanet Mal Takip">
+<meta name="twitter:description" content="Bizim malımız kimin elinde, ne zamandır? Tek ekranda görün, yaşlananı geri isteyin.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f1b2d'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Arial' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mal Kimde?",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "tr",
+  "description": "Konsinye ve emanet mal takip sistemi. Bizim malımız kimin elinde, ne zamandır? Yaşlanan stok uyarısı, WhatsApp ile geri isteme ve karşı tarafla sayım mutabakatı.",
+  "url": "https://retronyym.github.io/mal-kimde/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+}
+</script>
+<style>
+:root{
+  --bg:#f4f6fa; --card:#ffffff; --ink:#0f1b2d; --muted:#64748b;
+  --accent:#f59e0b; --accent-ink:#92400e; --line:#e2e8f0;
+  --red:#dc2626; --red-bg:#fef2f2; --amber:#d97706; --amber-bg:#fffbeb;
+  --green:#16a34a; --green-bg:#f0fdf4; --blue:#2563eb; --blue-bg:#eff6ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:transparent}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:12px 0 4px}
+
+header{background:var(--ink);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+header .logo{font-size:20px;font-weight:800;letter-spacing:-.3px}
+header .logo span{color:var(--accent)}
+header .firm{font-size:13px;color:#cbd5e1;margin-left:auto;text-align:right;line-height:1.3}
+header .firm b{color:#fff;display:block}
+header .gear{background:none;border:none;color:#cbd5e1;font-size:20px;padding:4px 8px}
+
+nav{background:#fff;border-bottom:1px solid var(--line);display:flex;position:sticky;top:56px;z-index:40}
+nav button{flex:1;background:none;border:none;padding:13px 8px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{max-width:960px;margin:0 auto;padding:16px 14px 90px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat .n{font-size:26px;font-weight:800}
+.stat .t{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stat.warn .n{color:var(--red)}
+
+h2{font-size:17px;margin:20px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:13px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--blue-bg);color:var(--blue)}
+.chip.konsinye{background:var(--blue-bg);color:var(--blue)}
+.chip.teshir{background:#f5f3ff;color:#7c3aed}
+.chip.fason{background:#ecfeff;color:#0891b2}
+.chip.odunc{background:var(--green-bg);color:var(--green)}
+.chip.fuar{background:#fdf2f8;color:#db2777}
+.chip.tamir{background:#fff7ed;color:#ea580c}
+.age{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--green-bg);color:var(--green);white-space:nowrap}
+.age.mid{background:var(--amber-bg);color:var(--amber)}
+.age.old{background:var(--red-bg);color:var(--red)}
+.btn{border:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;background:var(--ink);color:#fff}
+.btn.acc{background:var(--accent);color:var(--ink)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.red{background:var(--red-bg);color:var(--red)}
+.btn.green{background:var(--green-bg);color:var(--green)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.btn:active{transform:scale(.97)}
+
+.item{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item:first-of-type{border-top:none}
+.item .nm{font-weight:700;font-size:14.5px}
+.item .sub{font-size:12.5px;color:var(--muted)}
+.item .acts{display:flex;gap:6px;margin-left:auto}
+
+.filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filters select,.filters input{width:auto;flex:1;min-width:130px;font-size:14px;padding:9px 10px}
+
+.fab{position:fixed;right:18px;bottom:22px;background:var(--accent);color:var(--ink);border:none;border-radius:999px;padding:15px 22px;font-size:15px;font-weight:800;box-shadow:0 6px 20px rgba(245,158,11,.45);z-index:60}
+
+.overlay{position:fixed;inset:0;background:rgba(15,27,45,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;overflow-y:auto}
+.modal{background:#fff;border-radius:18px;padding:22px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto}
+.modal h3{font-size:19px;margin-bottom:4px}
+.modal .x{float:right;background:none;border:none;font-size:22px;color:var(--muted)}
+.sectors{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.sector{border:2px solid var(--line);border-radius:12px;padding:12px 10px;background:#fff;text-align:center;font-weight:700;font-size:14px}
+.sector .e{font-size:24px;display:block;margin-bottom:4px}
+.sector.on{border-color:var(--accent);background:var(--amber-bg)}
+
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:200;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+
+.bar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14.5px}
+footer{max-width:960px;margin:0 auto;padding:10px 16px 30px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.status-bekliyor{background:var(--amber-bg);color:var(--amber)}
+.status-onaylandi{background:var(--green-bg);color:var(--green)}
+.status-itiraz{background:var(--red-bg);color:var(--red)}
+@media(max-width:600px){
+  header .firm{font-size:11.5px}
+  .item .acts{margin-left:0;width:100%}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Mal <span>Kimde?</span></div>
+  <div class="firm" id="hdrFirm"></div>
+  <button class="gear" onclick="openSettings()" title="Ayarlar">⚙️</button>
+</header>
+
+<nav id="nav" style="display:none">
+  <button data-tab="panel" class="on" onclick="go('panel')">Panel</button>
+  <button data-tab="mal" onclick="go('mal')">Mal Kimde</button>
+  <button data-tab="mutabakat" onclick="go('mutabakat')">Mutabakat</button>
+</nav>
+
+<main id="main" style="display:none"></main>
+
+<footer id="footer" style="display:none">
+  <b>Mal Kimde?</b> — konsinye verilen, teşhire konan, fasona giden, ödünç verilen, fuara gönderilen ve tamirdeki mallarınız için takip sistemi.
+  "Bizim malımız kimin elinde, ne zamandır?" sorusunu tek ekranda cevaplar: yaşlanan mal uyarısı, WhatsApp ile geri isteme ve karşı tarafla sayım mutabakatı.
+  Muhasebe programınızın yerine geçmez, yanına kurulur. Verileriniz yalnızca bu cihazda saklanır.
+</footer>
+
+<button class="fab" id="fab" style="display:none" onclick="openItemForm()">＋ Mal Ekle</button>
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="onboard">
+  <div class="modal">
+    <h1 style="font-size:24px;line-height:1.25">Mal <span style="color:var(--accent)">Kimde?</span></h1>
+    <p style="margin:10px 0 4px;font-size:15px;line-height:1.55">
+      <b>Bizim malımız kimin elinde, ne zamandır?</b><br>
+      Konsinye, teşhir, fason, ödünç, fuar ve tamirdeki mallarınızı tek ekranda görün.
+      Yaşlanan malı fark edin, WhatsApp ile geri isteyin, sayım mutabakatını kaydedin.
+    </p>
+    <p class="muted" style="margin-bottom:6px">Kurulum 30 saniye: firmanızı ve sektörünüzü seçin, örnek verilerle hemen deneyin.</p>
+    <label>Firma adınız</label>
+    <input id="obFirm" placeholder="Örn. Anadolu Ticaret" maxlength="40">
+    <label>Sektörünüz (terminoloji ve örnek veriler buna göre gelir)</label>
+    <div class="sectors" id="obSectors"></div>
+    <button class="btn acc" style="width:100%;margin-top:16px;padding:13px" onclick="finishOnboard()">Başla →</button>
+    <p class="muted" style="margin-top:10px;text-align:center">Ücretsiz demo · Veriler cihazınızda kalır · Kayıt gerekmez</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const KEY = "malkimde_v1";
+const CATS = {
+  konsinye: "Konsinye",
+  teshir: "Teşhir / Demo",
+  fason: "Fason",
+  odunc: "Ödünç",
+  fuar: "Fuar",
+  tamir: "Tamir / Bakım"
+};
+const SECTORS = {
+  hali:    { name:"Halı & Tekstil Yer Döşeme", e:"🧶", unit:"rulo", qtyLabel:"m²",
+    firms:["Simav Halı Mağazası","Bandırma Züccaciye & Halı","Balıkesir Mobilya Halı","Susurluk Halı Dünyası"],
+    items:[["Saray Deseni 4127","K-4127","konsinye",38,42000,210],["Anadolu Desen 8802","K-8802","konsinye",24,26500,75],["Modern Gri 3310","K-3310","konsinye",30,33000,35],["Klasik Krem 1205","K-1205","teshir",6,7200,130],["Yolluk Desen 77","K-Y77","konsinye",18,14400,95],["Patchwork 5501","K-5501","fason",45,31500,20],["Saray Deseni 4127","K-4127","konsinye",26,28600,160],["Bambu Desen 904","K-904","teshir",4,5600,55],["Anadolu Desen 8802","K-8802","fuar",12,13200,12],["Klasik Krem 1205","K-1205","konsinye",22,26400,300]] },
+  mobilya: { name:"Mobilya & Dekorasyon", e:"🛋️", unit:"adet", qtyLabel:"Adet",
+    firms:["Ege Mobilya Showroom","Marmara Konsept","İç Anadolu Yapı Market","Akdeniz Dekorasyon"],
+    items:[["Köşe Koltuk Vega","MB-V01","teshir",2,68000,150],["Yemek Masası Lina","MB-L02","konsinye",6,54000,80],["Kitaplık Atlas","MB-A03","konsinye",10,35000,40],["Berjer Nora","MB-N04","teshir",3,21000,220],["TV Ünitesi Pulse","MB-P05","konsinye",8,44000,100],["Koltuk Takımı Zara","MB-Z06","fuar",2,82000,15],["Sandalye Seti Mia","MB-M07","odunc",12,18000,65],["Yatak Odası Luna","MB-L08","konsinye",3,96000,280]] },
+  kuyumcu: { name:"Kuyumcu & Saat", e:"💍", unit:"adet", qtyLabel:"Adet",
+    firms:["Kapalıçarşı Vitrin Ort.","İzmir Kuyumculuk","Ankara Altın Merkezi","Bursa Saat & Mücevher"],
+    items:[["22 Ayar Bilezik Seti","KY-B22","konsinye",12,420000,120],["Pırlanta Kolye 0.50ct","KY-P05","teshir",3,265000,60],["Alyans Serisi Gümüş","KY-A92","konsinye",40,88000,30],["Otomatik Saat Chrono","KY-C01","odunc",2,145000,90],["Çeyrek Altın Vitrin","KY-Q01","konsinye",25,187000,200],["Zümrüt Yüzük","KY-Z03","fuar",4,320000,10]] },
+  makine:  { name:"Makine & Ekipman", e:"⚙️", unit:"adet", qtyLabel:"Adet",
+    firms:["OSB Metal İşleme","Ege Plastik Fab.","Konya Tarım Makine","Marmara Gıda Üretim"],
+    items:[["CNC Torna Demo T-200","MK-T200","teshir",1,850000,140],["Kompresör 50HP","MK-K50","odunc",2,180000,70],["Enjeksiyon Kalıbı E-12","MK-E12","fason",3,240000,45],["Kaynak Robotu Demo","MK-R01","teshir",1,1200000,250],["Jeneratör 100kVA","MK-J10","odunc",1,320000,20],["Paketleme Hattı P-5","MK-P05","fuar",1,560000,14],["Test Cihazı X-Ray","MK-X01","tamir",1,410000,55]] },
+  medikal: { name:"Medikal & Laboratuvar", e:"🩺", unit:"adet", qtyLabel:"Adet",
+    firms:["Özel Anatomi Hastanesi","Ege Tıp Merkezi","MedLab Analiz","Yaşam Diyaliz Merkezi"],
+    items:[["Ultrason Demo U-7","MD-U07","teshir",1,980000,160],["Hasta Monitörü M-12","MD-M12","odunc",6,240000,50],["Analizör Kit Seti","MD-A01","konsinye",30,150000,25],["EKG Cihazı Demo","MD-E03","teshir",2,180000,110],["Mikroskop L-9","MD-L09","tamir",2,220000,80],["Diyaliz Ünitesi D-4","MD-D04","fason",1,650000,35]] },
+  tekstil: { name:"Tekstil & Konfeksiyon", e:"🧵", unit:"top", qtyLabel:"Metre",
+    firms:["Fason Atölye Yıldız","Bursa Örme Tesisi","İzmir Konfeksiyon","Denizli Dokuma"],
+    items:[["Pamuk Kumaş P-101","TK-P101","fason",1200,180000,40],["Polyester Astar A-22","TK-A22","fason",800,64000,95],["Denim Kumaş D-7","TK-D07","konsinye",600,150000,130],["Örme Kumaş Ö-3","TK-O03","konsinye",450,90000,60],["Numune Kartela Seti","TK-N01","teshir",25,15000,210],["Jakar Kumaş J-9","TK-J09","fuar",300,72000,11]] },
+  genel:   { name:"Diğer / Genel", e:"📦", unit:"adet", qtyLabel:"Adet",
+    firms:["A Firması","B Bayi","C İş Ortağı","D Showroom"],
+    items:[["Ürün Grubu A-1","GN-A01","konsinye",50,125000,180],["Ürün Grubu B-2","GN-B02","teshir",8,40000,70],["Demo Ürün C-3","GN-C03","odunc",5,25000,30],["Yarı Mamul D-4","GN-D04","fason",100,90000,55],["Fuar Standı Malzemesi","GN-F05","fuar",20,35000,12],["Bakımdaki Ekipman","GN-T06","tamir",3,60000,100]] }
+};
+const OLD_DAYS = 90, MID_DAYS = 60;
+
+let S = null;
+let tab = "panel";
+let filters = { q:"", firm:"", cat:"", durum:"acik" };
+
+function load(){ try{ S = JSON.parse(localStorage.getItem(KEY)); }catch(e){ S = null; } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function days(d){ return Math.max(0, Math.floor((Date.now() - new Date(d).getTime()) / 86400000)); }
+function agoISO(n){ return new Date(Date.now() - n*86400000).toISOString().slice(0,10); }
+function tl(n){ return new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",maximumFractionDigits:0}).format(n); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400); }
+function ageChip(d){ const c = d>=OLD_DAYS?"old":d>=MID_DAYS?"mid":""; return `<span class="age ${c}">${d} gün</span>`; }
+function catChip(c){ return `<span class="chip ${c}">${CATS[c]}</span>`; }
+function firmName(id){ const f=S.firms.find(f=>f.id===id); return f?f.name:"—"; }
+function activeItems(){ return S.items.filter(i=>i.status!=="geri-alindi"); }
+
+function seed(sectorKey, firmNameInput){
+  const sec = SECTORS[sectorKey];
+  const firms = sec.firms.map(n=>({id:uid(),name:n,phone:""}));
+  const items = sec.items.map((r,idx)=>({
+    id:uid(), name:r[0], code:r[1], cat:r[2], qty:r[3], value:r[4],
+    sentDate:agoISO(r[5]), firmId:firms[idx % firms.length].id,
+    status:"sahada", note:""
+  }));
+  S = { company: firmNameInput || "Demo Firma", sector: sectorKey, firms, items, recs:[], created: Date.now() };
+  save();
+}
+
+/* ---------- onboarding ---------- */
+let obSel = "genel";
+function renderSectors(){
+  document.getElementById("obSectors").innerHTML = Object.entries(SECTORS).map(([k,s])=>
+    `<button class="sector ${k===obSel?"on":""}" onclick="obSel='${k}';renderSectors()"><span class="e">${s.e}</span>${s.name}</button>`).join("");
+}
+function finishOnboard(){
+  seed(obSel, document.getElementById("obFirm").value.trim());
+  document.getElementById("onboard").style.display="none";
+  boot();
+  toast("Örnek veriler yüklendi — hemen deneyebilirsin");
+}
+
+/* ---------- shell ---------- */
+function boot(){
+  document.getElementById("nav").style.display="flex";
+  document.getElementById("main").style.display="block";
+  document.getElementById("footer").style.display="block";
+  document.getElementById("fab").style.display = tab==="mal" ? "block":"none";
+  document.getElementById("hdrFirm").innerHTML = `<b>${esc(S.company)}</b>${SECTORS[S.sector].e} ${SECTORS[S.sector].name}`;
+  render();
+}
+function go(t){
+  tab=t;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===t));
+  document.getElementById("fab").style.display = t==="mal"?"block":"none";
+  render();
+}
+function render(){
+  const m=document.getElementById("main");
+  if(tab==="panel") m.innerHTML=viewPanel();
+  else if(tab==="mal") m.innerHTML=viewMal();
+  else m.innerHTML=viewMutabakat();
+}
+
+/* ---------- panel ---------- */
+function viewPanel(){
+  const act=activeItems();
+  const totalVal=act.reduce((s,i)=>s+i.value,0);
+  const old=act.filter(i=>days(i.sentDate)>=OLD_DAYS);
+  const asked=act.filter(i=>i.status==="geri-istendi");
+  const byCat={};
+  act.forEach(i=>{ byCat[i.cat]=(byCat[i.cat]||0)+i.value; });
+  const catRows=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+    `<div style="margin-bottom:10px"><div class="row"><span>${catChip(c)}</span><b style="margin-left:auto">${tl(v)}</b></div>
+     <div class="bar"><i style="width:${totalVal?Math.round(v/totalVal*100):0}%"></i></div></div>`).join("");
+  const oldRows=old.sort((a,b)=>days(b.sentDate)-days(a.sentDate)).slice(0,8).map(i=>
+    `<div class="item"><div class="grow"><div class="nm">${esc(i.name)}</div>
+      <div class="sub">${esc(firmName(i.firmId))} · ${catChip(i.cat)}</div></div>
+      ${ageChip(days(i.sentDate))}
+      <div class="acts">${i.status==="geri-istendi"
+        ? `<button class="btn green sm" onclick="markBack('${i.id}')">Geri Alındı</button>`
+        : `<button class="btn red sm" onclick="askBack('${i.id}')">Geri İste</button>`}</div></div>`).join("");
+  return `
+  <div class="stats">
+    <div class="stat"><div class="n">${act.length}</div><div class="t">Sahadaki mal kaydı</div></div>
+    <div class="stat"><div class="n">${tl(totalVal)}</div><div class="t">Sahadaki toplam değer</div></div>
+    <div class="stat warn"><div class="n">${old.length}</div><div class="t">${OLD_DAYS}+ gündür bekleyen</div></div>
+    <div class="stat"><div class="n">${asked.length}</div><div class="t">Geri istenen</div></div>
+  </div>
+  <h2>⚠️ Yaşlanan mal — geri isteme zamanı</h2>
+  <div class="card">${oldRows || `<div class="empty">Harika: ${OLD_DAYS} günden yaşlı mal yok.</div>`}</div>
+  <h2>Kategoriye göre sahada duran değer</h2>
+  <div class="card">${catRows || `<div class="empty">Henüz kayıt yok.</div>`}</div>`;
+}
+
+/* ---------- mal kimde ---------- */
+function viewMal(){
+  const q=filters.q.toLowerCase();
+  let list=S.items.filter(i=>{
+    if(filters.durum==="acik" && i.status==="geri-alindi") return false;
+    if(filters.durum!=="acik" && filters.durum && i.status!==filters.durum) return false;
+    if(filters.firm && i.firmId!==filters.firm) return false;
+    if(filters.cat && i.cat!==filters.cat) return false;
+    if(q && !(i.name.toLowerCase().includes(q)||i.code.toLowerCase().includes(q)||firmName(i.firmId).toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const groups={};
+  list.forEach(i=>{ (groups[i.firmId]=groups[i.firmId]||[]).push(i); });
+  const unit=SECTORS[S.sector].unit;
+  const cards=Object.entries(groups).map(([fid,items])=>{
+    const val=items.filter(i=>i.status!=="geri-alindi").reduce((s,i)=>s+i.value,0);
+    const rows=items.sort((a,b)=>days(b.sentDate)-days(a.sentDate)).map(i=>{
+      const d=days(i.sentDate);
+      const back=i.status==="geri-alindi";
+      return `<div class="item" style="${back?"opacity:.55":""}">
+        <div class="grow">
+          <div class="nm">${esc(i.name)} <span class="muted">· ${esc(i.code)}</span></div>
+          <div class="sub">${i.qty} ${unit} · ${tl(i.value)} · ${catChip(i.cat)}
+            ${i.status==="geri-istendi"?`<span class="chip" style="background:var(--amber-bg);color:var(--amber)">Geri istendi</span>`:""}
+            ${back?`<span class="chip" style="background:var(--green-bg);color:var(--green)">Geri alındı</span>`:""}</div>
+        </div>
+        ${back?"":ageChip(d)}
+        <div class="acts">${back?"":`
+          ${i.status==="sahada"?`<button class="btn red sm" onclick="askBack('${i.id}')">Geri İste</button>`:`<button class="btn green sm" onclick="markBack('${i.id}')">Geri Alındı</button>`}
+          <button class="btn ghost sm" onclick="delItem('${i.id}')">Sil</button>`}
+        </div></div>`;
+    }).join("");
+    return `<div class="card">
+      <div class="row"><b style="font-size:16px">🏬 ${esc(firmName(fid))}</b>
+        <span class="muted">${items.length} kayıt</span><b style="margin-left:auto">${tl(val)}</b></div>
+      <div style="margin-top:6px">${rows}</div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost sm" onclick="sendCount('${fid}')">📲 Sayım Gönder (WhatsApp)</button>
+      </div></div>`;
+  }).join("");
+  return `
+  <div class="filters">
+    <input placeholder="🔍 Ara: ürün, kod, firma" value="${esc(filters.q)}" oninput="filters.q=this.value;render();this.focus()">
+    <select onchange="filters.firm=this.value;render()">
+      <option value="">Tüm firmalar</option>
+      ${S.firms.map(f=>`<option value="${f.id}" ${filters.firm===f.id?"selected":""}>${esc(f.name)}</option>`).join("")}
+    </select>
+    <select onchange="filters.cat=this.value;render()">
+      <option value="">Tüm kategoriler</option>
+      ${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${filters.cat===k?"selected":""}>${v}</option>`).join("")}
+    </select>
+    <select onchange="filters.durum=this.value;render()">
+      <option value="acik" ${filters.durum==="acik"?"selected":""}>Sahada + istenen</option>
+      <option value="sahada" ${filters.durum==="sahada"?"selected":""}>Sadece sahada</option>
+      <option value="geri-istendi" ${filters.durum==="geri-istendi"?"selected":""}>Geri istenen</option>
+      <option value="geri-alindi" ${filters.durum==="geri-alindi"?"selected":""}>Geri alınan</option>
+    </select>
+  </div>
+  ${cards || `<div class="empty">Kayıt bulunamadı. Sağ alttaki <b>＋ Mal Ekle</b> ile başlayın.</div>`}`;
+}
+
+/* ---------- mutabakat ---------- */
+function viewMutabakat(){
+  const unit=SECTORS[S.sector].unit;
+  const cards=S.firms.map(f=>{
+    const items=activeItems().filter(i=>i.firmId===f.id);
+    const val=items.reduce((s,i)=>s+i.value,0);
+    const recs=S.recs.filter(r=>r.firmId===f.id).sort((a,b)=>b.date.localeCompare(a.date));
+    const last=recs[0];
+    const hist=recs.slice(0,3).map(r=>{
+      const lbl={bekliyor:"Onay bekliyor",onaylandi:"Onaylandı",itiraz:"İtiraz var"}[r.status];
+      return `<div class="item"><div class="grow"><div class="sub">${r.date} · ${r.count} kayıt · ${tl(r.value)}</div></div>
+        <span class="chip status-${r.status}">${lbl}</span>
+        <div class="acts">
+          ${r.status!=="onaylandi"?`<button class="btn green sm" onclick="setRec('${r.id}','onaylandi')">Onaylandı</button>`:""}
+          ${r.status!=="itiraz"?`<button class="btn red sm" onclick="setRec('${r.id}','itiraz')">İtiraz</button>`:""}
+        </div></div>`;
+    }).join("");
+    return `<div class="card">
+      <div class="row"><b style="font-size:16px">🏬 ${esc(f.name)}</b>
+        <b style="margin-left:auto">${items.length} kayıt · ${tl(val)}</b></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn acc sm" onclick="sendCount('${f.id}')">📲 Sayım Listesi Gönder</button>
+        ${last?`<span class="muted">Son: ${last.date}</span>`:""}
+      </div>
+      ${hist?`<div style="margin-top:8px">${hist}</div>`:`<div class="muted" style="margin-top:8px">Henüz mutabakat gönderilmedi.</div>`}
+    </div>`;
+  }).join("");
+  return `<p class="muted" style="margin-bottom:12px">Karşı tarafa WhatsApp ile sayım listesi gönderin; sözlü/yazılı dönüşe göre <b>Onaylandı</b> veya <b>İtiraz</b> olarak işaretleyin. Ay sonu kavgası biter, kayıt kalır.</p>${cards}`;
+}
+
+/* ---------- actions ---------- */
+function waMessage(text){ window.open("https://wa.me/?text="+encodeURIComponent(text), "_blank"); }
+function askBack(id){
+  const i=S.items.find(x=>x.id===id); if(!i) return;
+  i.status="geri-istendi"; save(); render();
+  const unit=SECTORS[S.sector].unit;
+  waMessage(`Merhaba ${firmName(i.firmId)},\n\n${S.company} olarak elimizdeki kayda göre sizde ${days(i.sentDate)} gündür bulunan malı geri talep ediyoruz:\n\n• ${i.name} (${i.code}) — ${i.qty} ${unit}\nKategori: ${CATS[i.cat]}\n\nUygun olduğunuzda iade planlayalım. Teşekkürler.`);
+  toast("Geri isteme kaydedildi — WhatsApp mesajı hazır");
+}
+function markBack(id){
+  const i=S.items.find(x=>x.id===id); if(!i) return;
+  i.status="geri-alindi"; i.backDate=new Date().toISOString().slice(0,10); save(); render();
+  toast("Mal geri alındı olarak işaretlendi");
+}
+function delItem(id){
+  if(!confirm("Bu kayıt silinsin mi?")) return;
+  S.items=S.items.filter(x=>x.id!==id); save(); render(); toast("Kayıt silindi");
+}
+function sendCount(fid){
+  const items=activeItems().filter(i=>i.firmId===fid);
+  if(!items.length){ toast("Bu firmada sahada mal görünmüyor"); return; }
+  const unit=SECTORS[S.sector].unit;
+  const val=items.reduce((s,i)=>s+i.value,0);
+  const lines=items.map(i=>`• ${i.name} (${i.code}) — ${i.qty} ${unit} — ${days(i.sentDate)} gündür sizde`).join("\n");
+  waMessage(`Merhaba ${firmName(fid)},\n\n${S.company} — sayım mutabakatı (${new Date().toLocaleDateString("tr-TR")})\nKaydımıza göre sizde bulunan mallar:\n\n${lines}\n\nToplam ${items.length} kayıt.\nKontrol edip onaylar mısınız? Fark varsa bildirin.`);
+  S.recs.push({id:uid(),firmId:fid,date:new Date().toISOString().slice(0,10),status:"bekliyor",count:items.length,value:val});
+  save(); render(); toast("Mutabakat gönderildi olarak kaydedildi");
+}
+function setRec(id,st){
+  const r=S.recs.find(x=>x.id===id); if(!r) return;
+  r.status=st; save(); render();
+  toast(st==="onaylandi"?"Mutabakat onaylandı ✓":"İtiraz kaydedildi — farkı konuşun");
+}
+
+/* ---------- forms ---------- */
+function openItemForm(){
+  const unit=SECTORS[S.sector].unit;
+  const ov=document.createElement("div");
+  ov.className="overlay"; ov.id="itemOv";
+  ov.innerHTML=`<div class="modal">
+    <button class="x" onclick="closeOv('itemOv')">✕</button>
+    <h3>Sahaya Mal Çıkışı</h3>
+    <p class="muted">Bizim malımız başkasına gidiyor: konsinye, teşhir, fason, ödünç, fuar, tamir.</p>
+    <label>Firma</label>
+    <select id="fFirm">${S.firms.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join("")}<option value="__new">＋ Yeni firma...</option></select>
+    <div id="newFirmWrap" style="display:none"><label>Yeni firma adı</label><input id="fNewFirm" placeholder="Firma adı"></div>
+    <label>Mal / ürün adı</label><input id="fName" placeholder="Örn. Köşe Koltuk Vega">
+    <label>Kod / seri / parti no</label><input id="fCode" placeholder="Örn. MB-V01">
+    <label>Kategori</label>
+    <select id="fCat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+    <div class="row" style="gap:10px">
+      <div class="grow"><label>Miktar (${unit})</label><input id="fQty" type="number" min="1" value="1"></div>
+      <div class="grow"><label>Toplam değer (TL)</label><input id="fVal" type="number" min="0" value="0"></div>
+    </div>
+    <label>Çıkış tarihi</label><input id="fDate" type="date" value="${new Date().toISOString().slice(0,10)}">
+    <button class="btn acc" style="width:100%;margin-top:16px;padding:12px" onclick="saveItem()">Kaydet</button>
+  </div>`;
+  document.body.appendChild(ov);
+  document.getElementById("fFirm").onchange=function(){
+    document.getElementById("newFirmWrap").style.display=this.value==="__new"?"block":"none";
+  };
+}
+function saveItem(){
+  let fid=document.getElementById("fFirm").value;
+  const name=document.getElementById("fName").value.trim();
+  if(fid==="__new"){
+    const nn=document.getElementById("fNewFirm").value.trim();
+    if(!nn){ toast("Yeni firma adı girin"); return; }
+    const f={id:uid(),name:nn,phone:""}; S.firms.push(f); fid=f.id;
+  }
+  if(!name){ toast("Mal adı girin"); return; }
+  S.items.push({
+    id:uid(), name, code:document.getElementById("fCode").value.trim()||"—",
+    cat:document.getElementById("fCat").value,
+    qty:Number(document.getElementById("fQty").value)||1,
+    value:Number(document.getElementById("fVal").value)||0,
+    sentDate:document.getElementById("fDate").value||new Date().toISOString().slice(0,10),
+    firmId:fid, status:"sahada", note:""
+  });
+  save(); closeOv("itemOv"); render(); toast("Mal sahaya eklendi");
+}
+function closeOv(id){ const e=document.getElementById(id); if(e) e.remove(); }
+
+function openSettings(){
+  const ov=document.createElement("div");
+  ov.className="overlay"; ov.id="setOv";
+  ov.innerHTML=`<div class="modal">
+    <button class="x" onclick="closeOv('setOv')">✕</button>
+    <h3>Ayarlar</h3>
+    <label>Firma adı</label><input id="sCompany" value="${esc(S.company)}">
+    <label>Sektör</label>
+    <select id="sSector">${Object.entries(SECTORS).map(([k,s])=>`<option value="${k}" ${S.sector===k?"selected":""}>${s.e} ${s.name}</option>`).join("")}</select>
+    <p class="muted" style="margin-top:8px">Sektör değişince birim/terminoloji değişir; mevcut kayıtlarınız korunur.</p>
+    <button class="btn acc" style="width:100%;margin-top:14px" onclick="saveSettings()">Kaydet</button>
+    <hr style="margin:18px 0;border:none;border-top:1px solid var(--line)">
+    <button class="btn ghost" style="width:100%" onclick="resetDemo()">🔄 Örnek verilerle sıfırla</button>
+    <p class="muted" style="margin-top:10px">Tüm veriler yalnızca bu cihazın tarayıcısında saklanır; internete gönderilmez.</p>
+  </div>`;
+  document.body.appendChild(ov);
+}
+function saveSettings(){
+  S.company=document.getElementById("sCompany").value.trim()||S.company;
+  S.sector=document.getElementById("sSector").value;
+  save(); closeOv("setOv"); boot(); toast("Ayarlar kaydedildi");
+}
+function resetDemo(){
+  if(!confirm("Tüm kayıtlar silinip sektörün örnek verileri yüklensin mi?")) return;
+  seed(S.sector, S.company); closeOv("setOv"); boot(); toast("Örnek veriler yüklendi");
+}
+
+/* ---------- init ---------- */
+load();
+renderSectors();
+if(S && S.company){ document.getElementById("onboard").style.display="none"; boot(); }
+</script>
+</body>
+</html>
