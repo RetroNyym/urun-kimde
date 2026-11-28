@@ -4,6 +4,13 @@ const path = require("path");
 
 const DATA_FILE = () => path.join(app.getPath("userData"), "veri.json");
 
+// v1.0.0 veri klasörü "Urun Kimde" idi; ada geçişte kayıtları taşı
+const OLD_DATA_FILE = path.join(app.getPath("appData"), "Urun Kimde", "veri.json");
+if (!fs.existsSync(DATA_FILE()) && fs.existsSync(OLD_DATA_FILE)) {
+  fs.mkdirSync(path.dirname(DATA_FILE()), { recursive: true });
+  fs.copyFileSync(OLD_DATA_FILE, DATA_FILE());
+}
+
 let win = null;
 
 function createWindow() {
@@ -22,6 +29,8 @@ function createWindow() {
     }
   });
   win.loadFile(path.join(__dirname, "index.html"));
+  win.on("page-title-updated", (e) => e.preventDefault());
+  win.setTitle("Ürün Kimde?");
   win.on("closed", () => { win = null; });
 }
 

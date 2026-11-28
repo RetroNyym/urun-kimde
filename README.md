@@ -35,9 +35,9 @@ Programın bulutu **kendi bilgisayarınız** olsun istiyorsanız masaüstü sür
 
 1. [Son sürüm sayfasından](https://github.com/RetroNyym/urun-kimde/releases/latest) **UrunKimde-Portable-1.0.0.zip** dosyasını indirin
 2. Zip'i bir klasöre çıkarın (örn. `Belgeler\UrunKimde`)
-3. **Urun Kimde.exe** dosyasına çift tıklayın — kurulum gerekmez
+3. **Ürün Kimde.exe** dosyasına çift tıklayın — kurulum gerekmez
 
-Tüm verileriniz bilgisayarınızda tek bir JSON dosyasında tutulur (`%APPDATA%\Urun Kimde\veri.json`). İnternet bağlantısı gerekmez; veri dışarı gönderilmez. Menüdeki **Dosya → Veri klasörünü aç** ile dosyanıza doğrudan ulaşabilirsiniz.
+Tüm verileriniz bilgisayarınızda tek bir JSON dosyasında tutulur (`%APPDATA%\Ürün Kimde\veri.json`). İnternet bağlantısı gerekmez; veri dışarı gönderilmez. Menüdeki **Dosya → Veri klasörünü aç** ile dosyanıza doğrudan ulaşabilirsiniz.
 
 ## Demo ve Pro
 

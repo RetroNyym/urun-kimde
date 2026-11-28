@@ -1,8 +1,8 @@
 {
   "name": "urun-kimde",
-  "productName": "Urun Kimde",
+  "productName": "Ürün Kimde",
   "version": "1.0.0",
-  "description": "Konsinye ve emanet urun takip sistemi - yerel masaustu surumu",
+  "description": "Konsinye ve emanet ürün takip sistemi - yerel masaüstü sürümü",
   "main": "main.js",
   "author": "RetroNyym",
   "license": "MIT",
@@ -12,7 +12,7 @@
   },
   "build": {
     "appId": "com.retronyym.urunkimde",
-    "productName": "Urun Kimde",
+    "productName": "Ürün Kimde",
     "files": [
       "main.js",
       "preload.js",
