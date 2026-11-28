@@ -1,0 +1,33 @@
+{
+  "name": "urun-kimde",
+  "productName": "Urun Kimde",
+  "version": "1.0.0",
+  "description": "Konsinye ve emanet urun takip sistemi - yerel masaustu surumu",
+  "main": "main.js",
+  "author": "RetroNyym",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.retronyym.urunkimde",
+    "productName": "Urun Kimde",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "UrunKimde-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

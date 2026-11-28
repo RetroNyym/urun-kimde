@@ -21,14 +21,31 @@ Muhasebe programları (Logo, Tiger, Netsis vb.) ürünü "depo transferi" olarak
 - ⚠️ **Yaşlanan ürün uyarısı** — 90+ gündür bekleyen ürünler kırmızı alarmda
 - 📲 **WhatsApp ile geri isteme** — tek dokunuşla hazır mesaj
 - ✅ **Sayım mutabakatı** — karşı tarafa sayım listesi gönder, onay/itiraz olarak kaydet
-- 🧩 **Sektör seçimi** — halı, mobilya, kuyumcu, makine, medikal, tekstil veya genel; terminoloji ve örnek veriler sektöre göre gelir
+- 🧩 **Sektör seçimi** — halı, mobilya, kuyumcu, makine, medikal, tekstil veya genel; terminoloji sektöre göre uyarlanır
 - 📱 **Mobil uyumlu** — telefonda tam ekran çalışır
-- 🔒 **Gizlilik** — veriler yalnızca cihazın tarayıcısında (localStorage) saklanır, sunucuya gönderilmez
+- 🔒 **Gizlilik** — veriler yalnızca sizin cihazınızda saklanır, sunucuya gönderilmez
+- 💾 **Veri sahipliği** — JSON yedek al/geri yükle ve Excel uyumlu CSV dışa aktarım; indirdiğiniz her şey size aittir
+- ⚙️ **Ayarlanabilir eşik** — yaşlanma uyarısını 60/90/120/180 gün olarak seçin
+- ❓ **Yerleşik yardım** — her butonun üzerinde açıklama, adım adım kullanım kılavuzu
 - ⚡ **Kurulum yok** — tarayıcıda aç, çalışır; muhasebe programının yanına kurulur, yerine geçmez
+
+## 🖥️ Masaüstü sürümü (Windows)
+
+Programın bulutu **kendi bilgisayarınız** olsun istiyorsanız masaüstü sürümünü indirin:
+
+1. [Son sürüm sayfasından](https://github.com/RetroNyym/urun-kimde/releases/latest) **UrunKimde-Portable-1.0.0.zip** dosyasını indirin
+2. Zip'i bir klasöre çıkarın (örn. `Belgeler\UrunKimde`)
+3. **Urun Kimde.exe** dosyasına çift tıklayın — kurulum gerekmez
+
+Tüm verileriniz bilgisayarınızda tek bir JSON dosyasında tutulur (`%APPDATA%\Urun Kimde\veri.json`). İnternet bağlantısı gerekmez; veri dışarı gönderilmez. Menüdeki **Dosya → Veri klasörünü aç** ile dosyanıza doğrudan ulaşabilirsiniz.
+
+## Demo ve Pro
+
+Demo sürümünde **15 aktif kayıt** hakkı vardır; program boş başlar, örnek veri içermez. Sınırsız kayıt için Pro lisans anahtarı alın (uygulama içi WhatsApp / e-posta yoluyla). Anahtar, firma adınıza bağlanır ve çevrimdışı doğrulanır.
 
 ## Teknoloji
 
-Tek dosya statik web uygulaması: HTML + CSS + vanilla JavaScript. Bağımlılık yok, build yok, sunucu yok. GitHub Pages üzerinde barınır.
+Tek dosya statik web uygulaması: HTML + CSS + vanilla JavaScript. Bağımlılık yok, build yok, sunucu yok. GitHub Pages üzerinde barınır. Masaüstü sürümü Electron kabuğu içinde aynı dosyayı çalıştırır; veriyi yerel dosyaya yazar.
 
 ## Anahtar kelimeler
 
