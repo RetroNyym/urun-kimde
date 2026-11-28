@@ -44,7 +44,7 @@
     { "@type": "Question", "name": "Konsinye takibi neden ayrı bir program gerektirir?", "acceptedAnswer": { "@type": "Answer", "text": "Muhasebe programları konsinyeyi cari hesap olarak görür; ruloyu/adeti, partiyi ve bayide bekleme süresini görmez. Ürün Kimde? bizim mülkiyetimizde olup başkasının elinde bulunan ürünleri takip eder: konsinye, teşhir, fason, ödünç, fuar ve tamir." } },
     { "@type": "Question", "name": "Logo / Tiger / Netsis ile çalışır mı?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Muhasebe programınızın yerine geçmez, yanına kurulur. Kayıtlarınızı Excel'den veya elle girersiniz; muhasebeniz aynen devam eder." } },
     { "@type": "Question", "name": "Verilerim nerede saklanıyor?", "acceptedAnswer": { "@type": "Answer", "text": "Demo sürümünde veriler yalnızca sizin cihazınızın tarayıcısında saklanır; sunucuya gönderilmez. Uygulama hiçbir dış servise veri bağlantısı kurmaz." } },
-    { "@type": "Question", "name": "Demo sınırı nedir, Pro'ya nasıl geçilir?", "acceptedAnswer": { "@type": "Answer", "text": "Demo 15 aktif kayıt hakkı verir. Sınırsız kayıt için Pro lisansı alınır; satın alma talebi WhatsApp üzerinden iletilir, lisans anahtarı ile açılır." } }
+    { "@type": "Question", "name": "Demo sınırı nedir, Pro'ya nasıl geçilir?", "acceptedAnswer": { "@type": "Answer", "text": "Demo 15 aktif kayıt hakkı verir. Sınırsız kayıt için Pro lisansı alınır; satın alma talebi WhatsApp veya e-posta üzerinden iletilir, lisans anahtarı ile açılır." } }
   ]
 }
 </script>
@@ -170,7 +170,7 @@ footer{max-width:960px;margin:0 auto;padding:10px 16px 30px;color:var(--muted);f
     <div class="card"><b>Konsinye takibi neden ayrı bir program gerektirir?</b><p class="muted" style="margin-top:4px">Muhasebe programları konsinyeyi cari hesap olarak görür; ruloyu/adeti, partiyi ve bayide bekleme süresini görmez. Ürün Kimde? bizim mülkiyetimizde olup başkasının elinde bulunan ürünleri takip eder: konsinye, teşhir, fason, ödünç, fuar ve tamir.</p></div>
     <div class="card"><b>Logo / Tiger / Netsis ile çalışır mı?</b><p class="muted" style="margin-top:4px">Evet. Muhasebe programınızın yerine geçmez, yanına kurulur. Kayıtlarınızı Excel'den veya elle girersiniz; muhasebeniz aynen devam eder.</p></div>
     <div class="card"><b>Verilerim nerede saklanıyor?</b><p class="muted" style="margin-top:4px">Demo sürümünde veriler yalnızca sizin cihazınızın tarayıcısında saklanır; sunucuya gönderilmez. Uygulama hiçbir dış servise veri bağlantısı kurmaz.</p></div>
-    <div class="card"><b>Demo sınırı nedir, Pro'ya nasıl geçilir?</b><p class="muted" style="margin-top:4px">Demo 15 aktif kayıt hakkı verir. Sınırsız kayıt için Pro lisansı alınır; satın alma talebi WhatsApp üzerinden iletilir, lisans anahtarı ile açılır.</p></div>
+    <div class="card"><b>Demo sınırı nedir, Pro'ya nasıl geçilir?</b><p class="muted" style="margin-top:4px">Demo 15 aktif kayıt hakkı verir. Sınırsız kayıt için Pro lisansı alınır; satın alma talebi WhatsApp veya e-posta üzerinden iletilir, lisans anahtarı ile açılır.</p></div>
   </section>
   <b>Ürün Kimde?</b> — konsinye verilen, teşhire konan, fasona giden, ödünç verilen, fuara gönderilen ve tamirdeki ürünleriniz için takip sistemi.
   "Bizim ürünümüz kimin elinde, ne zamandır?" sorusunu tek ekranda cevaplar: yaşlanan ürün uyarısı, WhatsApp ile geri isteme ve karşı tarafla sayım mutabakatı.
@@ -202,6 +202,7 @@ footer{max-width:960px;margin:0 auto;padding:10px 16px 30px;color:var(--muted);f
 "use strict";
 const KEY = "urunkimde_v1";
 const SELLER_WA = ""; // satış WhatsApp hattı (ülke kodlu, örn. 905321234567)
+const SELLER_MAIL = "retronymart@gmail.com";
 const DEMO_LIMIT = 15;
 const LIC_SALT = "|urunkimde-2026";
 function licHash(s){
@@ -499,6 +500,7 @@ function openUpgrade(){
       <b>Yıllık <span class="chip" style="background:var(--green-bg);color:var(--green)">2 ay hediye</span></b><div class="p">₺15.000<span class="muted" style="font-size:13px">/yıl</span></div>
       <div class="muted">Sınırsız kayıt · öncelikli destek · kurulum yardımı</div></div>
     <button class="btn acc" style="width:100%;margin-top:14px;padding:12px" onclick="buyPro()">📲 WhatsApp ile Satın Al</button>
+    <button class="btn ghost" style="width:100%;margin-top:8px;padding:12px" onclick="buyProMail()">✉️ E-posta ile Satın Al</button>
     <p class="muted" style="margin-top:6px">Talebiniz satış hattına iletilir; ödeme sonrası lisans anahtarınız gönderilir.</p>
     <hr style="margin:16px 0;border:none;border-top:1px solid var(--line)">
     <label>Lisans anahtarım var</label>
@@ -518,6 +520,13 @@ function buyPro(){
   }else{
     toast("Satış hattı tanımlanıyor — birazdan tekrar deneyin");
   }
+}
+function buyProMail(){
+  const plan = planSel==="aylik" ? "Aylık ₺1.500" : "Yıllık ₺15.000";
+  const subject = "Ürün Kimde? Pro satın alma talebi — " + S.company;
+  const body = `Merhaba,\n\nÜrün Kimde? Pro satın almak istiyorum.\nFirma: ${S.company}\nPlan: ${plan}\n\nLisans anahtarımı bu adrese gönderir misiniz?\n\nTeşekkürler.`;
+  window.location.href = "mailto:"+SELLER_MAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  toast("E-posta taslağı açıldı — göndermeyi unutmayın");
 }
 function activateLic(){
   const k=document.getElementById("licInput").value.trim().toUpperCase().replace(/\s+/g,"");
