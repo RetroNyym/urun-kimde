@@ -234,11 +234,11 @@ const CATS = {
   tamir: "Tamir / Bakım"
 };
 const CAT_DESC = {
-  konsinye: "Satması için karşı tarafa verilen, mülkiyeti sizde kalan mal",
+  konsinye: "Satması için karşı tarafa verilen, mülkiyeti sizde kalan ürün",
   teshir: "Bayi/showroom vitrinine konan teşhir veya demo ürünü",
   fason: "İşlenmesi için fason atölyeye/tesise giden yarı mamul",
   odunc: "Geçici olarak ödünç verilen ekipman veya ürün",
-  fuar: "Fuar/etkinlik için gönderilen stand ve numune malı",
+  fuar: "Fuar/etkinlik için gönderilen stand ve numune ürünü",
   tamir: "Tamir veya bakıma gönderilen demirbaş/ürün"
 };
 const SECTORS = {
@@ -357,9 +357,9 @@ function viewPanel(){
     <div class="stat warn" title="${oldDays()} günden uzun süredir geri dönmeyen ürünler"><div class="n">${old.length}</div><div class="t">${oldDays()}+ gündür bekleyen</div></div>
     <div class="stat" title="Geri isteme mesajı gönderilmiş, dönüş bekleyen ürünler"><div class="n">${asked.length}</div><div class="t">Geri istenen</div></div>
   </div>
-  <p class="hint">Panel, sahada duran malınızın özetidir. Kırmızı rozetli ürünler yaşlanma eşiğini (${oldDays()} gün) aşmıştır — geri isteme zamanı gelmiş demektir. Eşiği Ayarlar'dan değiştirebilirsiniz.</p>
+  <p class="hint">Panel, sahada duran ürünlerinizin özetidir. Kırmızı rozetli ürünler yaşlanma eşiğini (${oldDays()} gün) aşmıştır — geri isteme zamanı gelmiş demektir. Eşiği Ayarlardan değiştirebilirsiniz.</p>
   <h2>⚠️ Yaşlanan ürün — geri isteme zamanı</h2>
-  <div class="card">${oldRows || `<div class="empty">${act.length? "Harika: "+oldDays()+" günden yaşlı ürün yok." : "Henüz kayıt yok.<br>Ürün Kimde sekmesinden önce firma, sonra ürün ekleyin."}</div>`}</div>
+  <div class="card">${oldRows || `<div class="empty">${act.length? "Harika: "+oldDays()+" günden uzun süredir bekleyen ürün yok." : "Henüz kayıt yok.<br>Ürün Kimde sekmesinden önce firma, sonra ürün ekleyin."}</div>`}</div>
   <h2>Kategoriye göre sahada duran değer</h2>
   <div class="card">${catRows || `<div class="empty">Kayıt ekledikçe kategori dağılımı burada görünür.</div>`}</div>`;
 }
@@ -679,10 +679,10 @@ function openHelp(){
     <p class="muted">Ürün Kimde? tek soruyu cevaplar: <b>bizim ürünümüz kimin elinde, ne zamandır?</b></p>
     <div class="step"><span class="no">1</span><div><b>Firma ekle.</b> Ürün Kimde sekmesinde "＋ Firma Ekle": bayi, fasoncu, servis... WhatsApp telefonunu da girin, mesajlar doğrudan gitsin.</div></div>
     <div class="step"><span class="no">2</span><div><b>Ürün çıkışı kaydet.</b> "＋ Ürün Ekle": ürün, parti kodu, kategori (konsinye/teşhir/fason/ödünç/fuar/tamir), miktar, değer, tarih.</div></div>
-    <div class="step"><span class="no">3</span><div><b>Panel'den izle.</b> Sahadaki toplam değer ve yaşlanan ürünler (varsayılan ${oldDays()}+ gün) kırmızı uyarıda.</div></div>
+    <div class="step"><span class="no">3</span><div><b>Panelden izle.</b> Sahadaki toplam değer ve yaşlanan ürünler (varsayılan ${oldDays()}+ gün) kırmızı uyarıda.</div></div>
     <div class="step"><span class="no">4</span><div><b>Geri iste.</b> Yaşlanan üründe "Geri İste": hazır WhatsApp mesajı gider, kayıt "geri istendi" olur. Ürün dönünce "Geri Alındı".</div></div>
     <div class="step"><span class="no">5</span><div><b>Mutabakat yap.</b> Mutabakat sekmesinden sayım listesi gönder; karşı taraf onaylayınca "Onaylandı", fark varsa "İtiraz" işaretle.</div></div>
-    <div class="step"><span class="no">6</span><div><b>Yedekle.</b> Ayarlar'dan JSON yedek indir veya Excel için CSV al. Masaüstü sürümünde veriler zaten kendi PC'nizde dosyada durur.</div></div>
+    <div class="step"><span class="no">6</span><div><b>Yedekle.</b> Ayarlardan JSON yedek indir veya Excel için CSV al. Masaüstü sürümünde veriler zaten kendi PC'nizde dosyada durur.</div></div>
     <p class="muted" style="margin-top:10px">İpucu: düğmelerin üzerine gelince ne işe yaradıkları yazar. Demo ${DEMO_LIMIT} kayıtla sınırlıdır; Pro'da sınır yoktur.</p>
     <button class="btn acc" style="width:100%;margin-top:14px" title="Kılavuzu kapat" onclick="closeOv('helpOv')">Anladım</button>
   </div>`;
@@ -698,7 +698,7 @@ function openSettings(){
     <label>Sektör</label>
     <select id="sSector" title="Birim ve terminoloji seçimi; kayıtlar korunur">${Object.entries(SECTORS).map(([k,s])=>`<option value="${k}" ${S.sector===k?"selected":""}>${s.e} ${s.name}</option>`).join("")}</select>
     <label>Yaşlanma eşiği (gün)</label>
-    <select id="sOld" title="Bu günden yaşlı ürünler kırmızı uyarıya düşer">${[60,90,120,180].map(d=>`<option value="${d}" ${oldDays()===d?"selected":""}>${d} gün</option>`).join("")}</select>
+    <select id="sOld" title="Bu günden uzun süredir bekleyen ürünler kırmızı uyarıya düşer">${[60,90,120,180].map(d=>`<option value="${d}" ${oldDays()===d?"selected":""}>${d} gün</option>`).join("")}</select>
     <p class="muted" style="margin-top:8px">Sektör değişince birim/terminoloji değişir; mevcut kayıtlarınız korunur.</p>
     <button class="btn acc" style="width:100%;margin-top:14px" title="Ayarları kaydet" onclick="saveSettings()">Kaydet</button>
     <button class="btn ghost" style="width:100%;margin-top:8px" title="Pro planları ve lisans etkinleştirme" onclick="closeOv('setOv');openUpgrade()">${isPro()?"Pro lisans aktif ✓":"🔓 Pro'ya Geç"}</button>
