@@ -34,7 +34,7 @@ Muhasebe programları (Logo, Tiger, Netsis vb.) ürünü "depo transferi" olarak
 ## Özellikler
 
 - 🏬 **Ürün Kimde listesi** — firma firma, kayıt kayıt: ne var, ne zamandır, ne değer?
-- ⚠️ **Yaşlanan ürün uyarısı** — 90+ gündür bekleyen ürünler kırmızı alarmda
+- ⚠️ **Yaşlanan ürün uyarısı** — eşiği aşan ürünler kırmızı alarmda (varsayılan 90 gün, Ayarlardan değişir)
 - 📲 **WhatsApp ile geri isteme** — tek dokunuşla hazır mesaj
 - ✅ **Sayım mutabakatı** — karşı tarafa sayım listesi gönder, onay/itiraz olarak kaydet
 - 🧩 **Sektör seçimi** — halı, mobilya, kuyumcu, makine, medikal, tekstil veya genel; terminoloji sektöre göre uyarlanır
