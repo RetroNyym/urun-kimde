@@ -1,24 +1,24 @@
-# Mal Kimde? — Konsinye ve Emanet Mal Takip Sistemi
+# Ürün Kimde? — Konsinye ve Emanet Ürün Takip Sistemi
 
-**"Bizim malımız kimin elinde, ne zamandır?"** sorusunu tek ekranda cevaplayan, sektörden bağımsız B2B takip uygulaması.
+**"Bizim ürünümüz kimin elinde, ne zamandır?"** sorusunu tek ekranda cevaplayan, sektörden bağımsız B2B takip uygulaması.
 
-🔗 **Canlı demo:** https://retronyym.github.io/mal-kimde/
+🔗 **Canlı demo:** https://retronyym.github.io/urun-kimde/
 
 ## Neyi çözer?
 
-Muhasebe programları (Logo, Tiger, Netsis vb.) malı "depo transferi" olarak görür; mal karşı tarafa gidince gözden kaybolur. **Mal Kimde?** bizim mülkiyetimizde olup başkasının elinde bulunan malları takip eder:
+Muhasebe programları (Logo, Tiger, Netsis vb.) ürünü "depo transferi" olarak görür; ürün karşı tarafa gidince gözden kaybolur. **Ürün Kimde?** bizim mülkiyetimizde olup başkasının elinde bulunan ürünleri takip eder:
 
-- **Konsinye** verilen mallar
+- **Konsinye** verilen ürünler
 - Bayiye konan **teşhir / demo** ürünleri
 - **Fasoncuya** giden yarı mamuller
 - **Ödünç** verilen ekipmanlar
-- **Fuara** gönderilen stand ve numune malları
+- **Fuara** gönderilen stand ve numune ürünleri
 - **Tamir / bakımdaki** demirbaşlar
 
 ## Özellikler
 
-- 🏬 **Mal Kimde listesi** — firma firma, kayıt kayıt: ne var, ne zamandır, ne değer?
-- ⚠️ **Yaşlanan mal uyarısı** — 90+ gündür bekleyen mallar kırmızı alarmda
+- 🏬 **Ürün Kimde listesi** — firma firma, kayıt kayıt: ne var, ne zamandır, ne değer?
+- ⚠️ **Yaşlanan ürün uyarısı** — 90+ gündür bekleyen ürünler kırmızı alarmda
 - 📲 **WhatsApp ile geri isteme** — tek dokunuşla hazır mesaj
 - ✅ **Sayım mutabakatı** — karşı tarafa sayım listesi gönder, onay/itiraz olarak kaydet
 - 🧩 **Sektör seçimi** — halı, mobilya, kuyumcu, makine, medikal, tekstil veya genel; terminoloji ve örnek veriler sektöre göre gelir
@@ -32,8 +32,8 @@ Tek dosya statik web uygulaması: HTML + CSS + vanilla JavaScript. Bağımlılı
 
 ## Anahtar kelimeler
 
-konsinye takibi, emanet mal takibi, konsinye stok programı, bayi mutabakat, yaşlanan stok, teşhir malı takibi, fason takibi, konsinye excel alternatifi, B2B stok takip, mal kimde
+konsinye takibi, emanet mal takibi, emanet ürün takibi, konsinye stok programı, bayi mutabakat, yaşlanan stok, teşhir ürünü takibi, fason takibi, konsinye excel alternatifi, B2B stok takip, ürün kimde
 
 ## Lisans
 
-MIT
+[MIT](LICENSE) — özgürce kullanın, değiştirin, dağıtın; ticari kullanım serbesttir.
