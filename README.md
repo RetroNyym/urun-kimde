@@ -4,6 +4,22 @@
 
 🔗 **Canlı demo:** https://retronyym.github.io/urun-kimde/
 
+## 📸 Ekran Görüntüleri ve Tanıtım
+
+![Ürün Kimde tanıtım](docs/tanitim-onizleme.gif)
+
+🎬 **[Tanıtım videosu (18 sn, MP4)](docs/tanitim.mp4)** — ekran görüntülerinden hazırlanmıştır; gerçek uygulama arayüzünü gösterir.
+
+| Panel | Ürün Kimde | Mutabakat |
+|---|---|---|
+| ![Panel](docs/ekran-goruntuleri/01-panel.png) | ![Ürün Kimde](docs/ekran-goruntuleri/02-urun-kimde.png) | ![Mutabakat](docs/ekran-goruntuleri/03-mutabakat.png) |
+
+| Ürün ekleme | Yardım kılavuzu | Ayarlar ve yedekleme |
+|---|---|---|
+| ![Ürün ekleme](docs/ekran-goruntuleri/04-urun-ekle.png) | ![Yardım](docs/ekran-goruntuleri/05-yardim.png) | ![Ayarlar](docs/ekran-goruntuleri/06-ayarlar.png) |
+
+![Pro planları](docs/ekran-goruntuleri/07-pro.png)
+
 ## Neyi çözer?
 
 Muhasebe programları (Logo, Tiger, Netsis vb.) ürünü "depo transferi" olarak görür; ürün karşı tarafa gidince gözden kaybolur. **Ürün Kimde?** bizim mülkiyetimizde olup başkasının elinde bulunan ürünleri takip eder:
